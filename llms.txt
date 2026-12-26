@@ -1,20 +1,29 @@
-# Benjamin Moore (Ben Moore)
+# Benjamin Moore
 
 > Executive leader for growth organisations. Chief Strategy Officer at JNCTN, a growth-stage SaaS company founded in Wellington, New Zealand.
 
-Benjamin sets company strategy, leads international expansion and capital raising, and works with investors and the Board. He does his best work in highly regulated industries, bringing strategy, risk and compliance together so growth holds up under scrutiny.
+Benjamin sets company strategy, leads international expansion and capital raising, and works with investors and the Board. He does his best work in highly regulated industries, bringing strategy, risk and compliance together so growth holds up under scrutiny. Alongside strategy, he has run JNCTN's operations for several years.
+
+## Track record
+- NZ$100m+ in business cases developed for public and private sector clients
+- NZ$5m+ in capital raises supported at JNCTN, from NZ and US investors and funds
+- 10× sales growth at JNCTN, from NZ$300k to NZ$3m in two and a half years
 
 ## Experience
-- Chief Strategy Officer, JNCTN (2024 – present)
-- Product Manager, JNCTN (2023 – 2024)
-- Senior Consultant to Associate Director, PwC New Zealand (2020 – 2023)
-- Solution Architect, DXC Technology (2018 – 2020)
+- JNCTN (2023 – present). Growth-stage SaaS, digital credentials; 21 staff, 250+ corporate clients.
+  - Chief Strategy Officer (2024 – present): company strategy, Board reporting, capital raising and investor relations, sales and product expansion into the US and Australia from a New Zealand base.
+  - Product Manager (2023 – 2024): roadmap for a credential platform built on W3C Verifiable Credentials.
+- Senior Consultant to Associate Director, PwC New Zealand (2020 – 2023). Business architecture plans spanning entire organisations; clients across energy, tertiary education, social services and insurance.
+- Solution Architect, DXC Technology (2018 – 2020). Critical systems for immigration and banking clients.
 
 ## Expertise
 Growth strategy; capital raising and investor relations; Board engagement and governance; risk and compliance; highly regulated industries; executive leadership.
 
+## Operational experience
+People and HR; US entity establishment; insurance; accounting; R&D tax incentives; operating rhythm.
+
 ## Education
-- Master of Arts, Victoria University of Wellington (2018), Distinction
+- Master of Arts, Philosophy, Victoria University of Wellington (2018), Distinction
 - Bachelor of Arts with Honours in Philosophy, Victoria University of Wellington (2016), First Class Honours
 
 ## Links
