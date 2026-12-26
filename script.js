@@ -16,7 +16,7 @@
   document.querySelectorAll('.nav-links a').forEach(function (a) {
     a.addEventListener('click', function () { if (tog) tog.checked = false; });
   });
-  var map = { profile: 'profile', competencies: 'competencies', regulated: 'competencies', remit: 'competencies', disciplines: 'experience', experience: 'experience', approach: 'approach', education: 'education', download: 'education', contact: 'contact' };
+  var map = { profile: 'profile', record: 'profile', competencies: 'competencies', remit: 'competencies', experience: 'experience', approach: 'approach', education: 'education', download: 'education', contact: 'contact' };
   var links = {};
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
   function setActive(key) {
@@ -26,7 +26,7 @@
       if (on) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current');
     });
   }
-  var order = ['top','profile','competencies','regulated','remit','disciplines','experience','approach','education','download','contact'];
+  var order = ['top','profile','record','competencies','remit','experience','approach','education','download','contact'];
   var raf = null;
   function update() {
     var line = window.innerHeight * 0.35, current = null;
@@ -38,6 +38,45 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+
+  // Track record: numbers count up, fade in and slide up once, when the band comes into view.
+  (function () {
+    var band = document.getElementById('record');
+    var nums = Array.prototype.slice.call(document.querySelectorAll('.tl-num[data-to]'));
+    if (!band || !nums.length || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var items = nums.map(function (el) {
+      return { el: el, to: +el.dataset.to, from: +(el.dataset.from || 0), fmt: el.dataset.fmt, final: el.textContent };
+    });
+    function paint(t) {
+      items.forEach(function (it, i) {
+        var d = t - i * 220;
+        var c = ease(Math.min(1, Math.max(0, d / 1500)));
+        var s = ease(Math.min(1, Math.max(0, d / 700)));
+        it.el.textContent = it.fmt.replace('#', Math.round(it.from + (it.to - it.from) * c));
+        it.el.style.opacity = s.toFixed(3);
+        it.el.style.transform = 'translateY(' + ((1 - s) * 32).toFixed(1) + 'px)';
+      });
+    }
+    paint(0);
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var t0 = performance.now();
+      (function step(now) {
+        var t = now - t0;
+        if (t >= 2200) {
+          items.forEach(function (it) { it.el.textContent = it.final; it.el.style.opacity = ''; it.el.style.transform = ''; });
+          return;
+        }
+        paint(t);
+        requestAnimationFrame(step);
+      })(t0);
+    }, { threshold: 0.3 });
+    io.observe(band);
+  })();
+
   (function () {
     if (!document.getAnimations) return;
     var VT = typeof ViewTimeline !== 'undefined' ? ViewTimeline : null;
@@ -45,7 +84,7 @@
     var PROPS = ['opacity', 'transform', 'translate', 'scale', 'rotate', 'clipPath', 'strokeDashoffset', 'filter', 'backgroundColor', 'borderColor'];
     var done = new WeakSet();
     function norm(v) { return (v === 'none' || v === 'matrix(1, 0, 0, 1, 0, 0)' || v === 'matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)') ? 'none' : v; }
-    function keepLive(el) { return el && el.closest && el.closest('.nav-name, .scroll-cue, .progress, .la, .lb, .mural'); }
+    function keepLive(el) { return el && el.closest && el.closest('.nav-name, .scroll-cue, .progress'); }
     function freeze() {
       document.getAnimations().forEach(function (anim) {
         if (done.has(anim) || !anim.effect || !anim.timeline || !(anim.timeline instanceof VT)) return;
@@ -66,6 +105,7 @@
     window.addEventListener('resize', onF);
     setTimeout(freeze, 400);
   })();
+
   (function () {
     var hero = document.getElementById('top');
     var paths = Array.prototype.slice.call(document.querySelectorAll('.hs-flex'));
